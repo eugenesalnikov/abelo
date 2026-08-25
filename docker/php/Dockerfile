@@ -14,6 +14,7 @@ RUN apt update && apt install -y \
     libonig-dev \
     libmagickwand-dev \
     $PHPIZE_DEPS \
+    default-mysql-client \
     && rm -rf /var/lib/apt/lists/*
 
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp

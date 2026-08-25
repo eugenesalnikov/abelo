@@ -31,7 +31,6 @@ services:
     image: mysql:9.7
     container_name: abelo_mysql
     restart: unless-stopped
-    command: --default-authentication-plugin=mysql_native_password
     environment:
       MYSQL_DATABASE: abelo
       MYSQL_USER: abelo
@@ -42,7 +41,7 @@ services:
     networks:
       - abelo
     ports:
-      - "5433:5432"
+      - "3306:3306"
 
 networks:
   abelo:
