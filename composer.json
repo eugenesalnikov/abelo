@@ -1,5 +1,12 @@
 {
-    "require": {
-        "smarty/smarty": "^5.8"
+  "name": "esalnikov/abelo",
+  "autoload": {
+    "psr-4": {
+      "Esalnikov\\Abelo\\": "src/"
     }
+  },
+  "require": {
+    "smarty/smarty": "^5.0",
+    "vlucas/phpdotenv": "^5.6"
+  }
 }

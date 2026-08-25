@@ -1,4 +1,13 @@
 <?php
 
-echo "it works";
+declare(strict_types=1);
 
+require_once __DIR__ . '/../vendor/autoload.php';
+
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
+$dotenv->load();
+
+use Esalnikov\Abelo\Router;
+
+$router = new Router();
+$router->dispatch();
