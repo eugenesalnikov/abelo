@@ -14,7 +14,7 @@ class CategoryController extends BasicController
 
         if (!$category) {
             http_response_code(404);
-            echo 'Category not found';
+            $this->render('errors/404');
             exit;
         }
 
@@ -34,7 +34,7 @@ class CategoryController extends BasicController
 
         if ($page > $totalPages) {
             http_response_code(404);
-            echo 'Page not found';
+            $this->render('errors/404');
             exit;
         }
 

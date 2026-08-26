@@ -12,7 +12,7 @@ class PostController extends BasicController
 
         if (!$post) {
             http_response_code(404);
-            echo 'Post not found';
+            $this->render('errors/404');
             exit;
         }
 
