@@ -6,7 +6,7 @@ namespace Esalnikov\Abelo\Controller;
 
 class CategoryController extends BasicController
 {
-    public const PER_PAGE = 5;
+    private const POSTS_PER_PAGE = 5;
 
     public function show(int $categoryId): void
     {
@@ -20,7 +20,7 @@ class CategoryController extends BasicController
 
         $sort = (string)($_GET['sort'] ?? 'date');
         $page = max(1, (int)($_GET['page'] ?? 1));
-        $perPage = static::PER_PAGE;
+        $perPage = static::POSTS_PER_PAGE;
 
         $posts = $this->postRepo->findByCategory(
             categoryId: $categoryId,
