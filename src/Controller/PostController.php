@@ -6,9 +6,9 @@ namespace Esalnikov\Abelo\Controller;
 
 class PostController extends BasicController
 {
-    public function show(int $id): void
+    public function show(int $postId): void
     {
-        $post = $this->postRepo->find($id);
+        $post = $this->postRepo->find($postId);
 
         if (!$post) {
             http_response_code(404);
@@ -16,12 +16,13 @@ class PostController extends BasicController
             exit;
         }
 
-        $this->postRepo->incViews($id);
+        $this->postRepo->incViews($postId);
         $post->setViews($post->getViews() + 1);
 
         $data = [
             'post'         => $post,
-            'similarPosts' => $this->postRepo->findSimilar($id, 3),
+            'categories'   => $this->categoryRepo->findAllByPostId($postId),
+            'similarPosts' => $this->postRepo->findSimilar($postId, 3),
         ];
 
         $this->render('post/show', $data);

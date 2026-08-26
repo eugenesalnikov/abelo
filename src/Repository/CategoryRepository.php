@@ -36,6 +36,24 @@ class CategoryRepository extends BasicRepository
         return $categories;
     }
 
+    public function findAllByPostId(int $id): array
+    {
+        $sql = "
+            SELECT DISTINCT c.* FROM categories c
+            INNER JOIN post_category pc ON pc.category_id = c.id
+            WHERE pc.post_id = :id
+            ORDER BY c.name
+        ";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id' => $id]);
+        $categories = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $categories[] = $this->mapToCategory($row);
+        }
+
+        return $categories;
+    }
+
     private function mapToCategory(array $row): Category
     {
         return (new Category())

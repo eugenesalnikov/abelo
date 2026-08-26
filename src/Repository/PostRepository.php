@@ -118,7 +118,7 @@ class PostRepository extends BasicRepository
         $stmt->execute([
             'post_id1' => $id,
             'post_id2' => $id,
-            'limit'   => $limit
+            'limit'    => $limit
         ]);
         $posts = [];
         foreach ($stmt->fetchAll() as $row) {

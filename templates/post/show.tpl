@@ -13,6 +13,12 @@
     <div class="meta">
       Дата публикации: {$post->getPublishedAt()|date_format:"%A, %B %e, %Y"}
     </div>
+    <div class="meta">
+      Категории:
+        {foreach from=$categories item=category name=categories}
+          <a href="/category/{$category->getId()}">{$category->getName()}</a>{if not $smarty.foreach.categories.last}, {/if}
+        {/foreach}
+    </div>
       {if $post->getImage()}
         <img src="/uploads/posts/{$post->getImage()}" alt="{$post->getTitle()}">
       {else}
