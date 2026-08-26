@@ -1,35 +1,25 @@
 FROM php:8.5-fpm
 
-RUN apt update && apt install -y \
+RUN apt-get update && apt-get install -y \
     git \
     unzip \
-    libpq-dev \
-    libexif-dev \
-    libicu-dev \
     libzip-dev \
     libpng-dev \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
     libwebp-dev \
     libonig-dev \
-    libmagickwand-dev \
-    $PHPIZE_DEPS \
     default-mysql-client \
+    $PHPIZE_DEPS \
     && rm -rf /var/lib/apt/lists/*
 
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp
 
 RUN docker-php-ext-install \
     pdo_mysql \
-    exif \
-    intl \
     zip \
     gd \
-    bcmath \
-    pcntl
-
-RUN pecl install imagick \
-    && docker-php-ext-enable imagick
+    bcmath
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
