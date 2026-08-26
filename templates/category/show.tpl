@@ -1,6 +1,6 @@
 {extends file="layouts/main.tpl"}
 
-{block name="title"}{$category->getName()} - Blog{/block}
+{block name="title"}{$category->getName()} - Блог{/block}
 
 {block name="content"}
   <h1>{$category->getName()}</h1>
@@ -10,10 +10,10 @@
       </div>
     {/if}
   <form method="get" class="sort">
-    <label for="sort">Sort by:</label>
+    <label for="sort">Сортировка по:</label>
     <select name="sort" id="sort" onchange="this.form.submit()">
-      <option value="date" {if $sort == 'date'}selected{/if}>Publish date</option>
-      <option value="views" {if $sort == 'views'}selected{/if}>Views</option>
+      <option value="date" {if $sort == 'date'}selected{/if}>Дате публикации</option>
+      <option value="views" {if $sort == 'views'}selected{/if}>Кол-ву просмотров</option>
     </select>
   </form>
     {foreach $posts as $post}
@@ -22,7 +22,7 @@
           <a href="/post/{$post->getId()}">{$post->getTitle()}</a>
         </h3>
         <div class="meta">
-          Published at: {$post->getPublishedAt()|date_format:"%A, %B %e, %Y"}
+          Дата публикации: {$post->getPublishedAt()|date_format:"%A, %B %e, %Y"}
         </div>
         <div class="meta">
           Views: {$post->getViews()}

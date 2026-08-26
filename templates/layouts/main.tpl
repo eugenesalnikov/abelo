@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="/css/main.css">
-  <title>{block name="title"}Blog{/block}</title>
+  <title>{block name="title"}Блог{/block}</title>
 </head>
 <body>
 <header>
   <nav>
     <ul class="nav">
-      <li><a href="/">Home</a></li>
+      <li><a href="/">Домой</a></li>
     </ul>
   </nav>
 </header>

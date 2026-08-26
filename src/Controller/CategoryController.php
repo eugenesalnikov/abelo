@@ -6,7 +6,7 @@ namespace Esalnikov\Abelo\Controller;
 
 class CategoryController extends BasicController
 {
-    public const PER_PAGE = 1;
+    public const PER_PAGE = 5;
 
     public function show(int $categoryId): void
     {

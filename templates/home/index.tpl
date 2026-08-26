@@ -1,9 +1,9 @@
 {extends file="layouts/main.tpl"}
 
-{block name="title"}Categories list - Blog{/block}
+{block name="title"}Список категорий - Блог{/block}
 
 {block name="content"}
-  <h1>Categories list</h1>
+  <h1>Список категорий</h1>
     {foreach $data as $item}
       <section class="category-block">
         <h2>{$item.category->getName()}</h2>
@@ -23,7 +23,7 @@
         </ul>
 
         <a class="more-link" href="/category/{$item.category->getId()}">
-          All posts →
+          Все статьи
         </a>
       </section>
     {/foreach}

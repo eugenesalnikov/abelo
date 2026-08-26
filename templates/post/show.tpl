@@ -1,6 +1,6 @@
 {extends file="layouts/main.tpl"}
 
-{block name="title"}{$post->getTitle()} - Blog{/block}
+{block name="title"}{$post->getTitle()} - Блог{/block}
 
 {block name="content"}
   <h1>{$post->getTitle()}</h1>
@@ -10,6 +10,9 @@
       </div>
     {/if}
   <div class="card">
+    <div class="meta">
+      Дата публикации: {$post->getPublishedAt()|date_format:"%A, %B %e, %Y"}
+    </div>
       {if $post->getImage()}
         <img src="/uploads/posts/{$post->getImage()}" alt="{$post->getTitle()}">
       {else}
@@ -17,18 +20,15 @@
       {/if}
 
     <div>
-        {$post->getContent()}
+        {$post->getContent()|nl2br nofilter}
     </div>
 
     <div class="meta">
-      Published at: {$post->getPublishedAt()|date_format:"%A, %B %e, %Y"}
-    </div>
-    <div class="meta">
-      Views: {$post->getViews()}
+      Кол-во просмотров: {$post->getViews()}
     </div>
   </div>
     {if $similarPosts}
-      <h2>Similar posts</h2>
+      <h2>Похожие статьи</h2>
       <ul class="list">
           {foreach $similarPosts as $similarPost}
             <li>
