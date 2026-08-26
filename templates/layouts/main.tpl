@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="/css/main.css">
-    <title>{block name="title"}Blog{/block}</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/main.css">
+  <title>{block name="title"}Blog{/block}</title>
 </head>
 <body>
 <header>
-    <ul class="header-nav">
-        <li><a href="/">Home page</a></li>
+  <nav>
+    <ul class="nav">
+      <li><a href="/">Home</a></li>
     </ul>
+  </nav>
 </header>
 
 <main>
@@ -17,7 +20,7 @@
 </main>
 
 <footer>
-    @ Evgenii Salnikov, 2026
+  &copy; Evgenii Salnikov, 2026
 </footer>
 </body>
 </html>

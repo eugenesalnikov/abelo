@@ -1,42 +1,49 @@
 @use 'sass:color';
 @use 'variables' as *;
 
+html, body {
+  height: 100%;
+}
 
 body {
-  font-family: system-ui, sans-serif;
   margin: 0;
-  background: $bg;
-  color: $text;
-  line-height: 1.5;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: $bg;
+  color: $text;
+  line-height: 1.5;
 }
 
-header, footer {
-  background: #111112;
-  border-bottom: 1px solid $border;
+header,
+footer {
+  background: $white;
   padding: 1rem 2rem;
-  color: azure;
+}
+
+header {
+  border-bottom: 1px solid $border;
 }
 
 footer {
   border-top: 1px solid $border;
-  border-bottom: none;
-  margin-top: 3rem;
-  text-align: right;
+  margin-top: auto;
+  text-align: center;
+  color: color.adjust($text, $lightness: 25%);
+  font-size: 0.9rem;
 }
 
 main {
   flex: 1;
-  max-width: 900px;
   width: 100%;
+  max-width: 900px;
   margin: 2rem auto;
   padding: 0 1rem;
   box-sizing: border-box;
 }
 
-.header-nav {
+.nav {
   display: flex;
   gap: 1.5rem;
   list-style: none;
@@ -44,152 +51,12 @@ main {
   padding: 0;
 
   a {
+    color: $text;
     text-decoration: none;
-    color: azure;
-
-    &:hover {
-      color: $primary;
-    }
-  }
-}
-
-.category-block {
-  margin-bottom: 2.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid $border;
-
-  h2 {
-    margin: 0 0 1rem;
-    font-size: 1.4rem;
-  }
-
-  .last-posts {
-    list-style: none;
-    margin: 0 0 1rem;
-    padding: 0;
-
-    li {
-      margin-bottom: 0.5rem;
-    }
-
-    a {
-      color: $text;
-      text-decoration: none;
-      font-weight: 500;
-
-      &:hover {
-        color: $primary;
-        text-decoration: underline;
-      }
-    }
-  }
-
-  .all-posts-link {
-    display: inline-block;
-    margin-top: 0.25rem;
-    color: $primary;
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 600;
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-}
-
-.category-description {
-  margin: 0 0 1.5rem;
-  color: color.adjust($text, $lightness: 25%);
-  line-height: 1.6;
-}
-
-#sort-form {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-
-  label {
     font-weight: 500;
-  }
-
-  select {
-    padding: 0.4rem 0.6rem;
-    border: 1px solid $border;
-    border-radius: 6px;
-    background: #fff;
-    color: $text;
-    cursor: pointer;
 
     &:hover {
-      border-color: color.adjust($border, $lightness: -10%);
-    }
-  }
-}
-
-.posts {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: 2rem;
-}
-
-.post {
-  background: #fff;
-  border: 1px solid $border;
-  border-radius: 7px;
-  padding: 1rem 1.25rem;
-
-  h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.15rem;
-
-    a {
-      color: $text;
-      text-decoration: none;
-      &:hover {
-        color: $primary;
-      }
-    }
-  }
-
-  .post-published-at,
-  .post-views {
-    font-size: 0.9rem;
-    color: color.adjust($text, $lightness: 25%);
-    margin-top: 0.25rem;
-  }
-}
-
-.pagination {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2rem;
-    height: 2rem;
-    padding: 0 0.5rem;
-    border: 1px solid $border;
-    border-radius: 5px;
-    text-decoration: none;
-    color: $text;
-    background: #fff;
-    &:hover {
-      border-color: $primary;
       color: $primary;
     }
   }
 }
-
-.pagination a.is-active {
-  background: $primary;
-  border-color: $primary;
-  color: #fff;
-  font-weight: 600;
-}
-
