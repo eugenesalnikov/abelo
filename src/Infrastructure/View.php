@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Esalnikov\Abelo;
+namespace Esalnikov\Abelo\Infrastructure;
 
 use Smarty\Smarty;
 
@@ -14,8 +14,8 @@ class View
     {
         $this->smarty = new Smarty();
 
-        $this->smarty->setTemplateDir(dirname(__DIR__) . '/templates');
-        $this->smarty->setCompileDir(dirname(__DIR__) . '/templates_compiled');
+        $this->smarty->setTemplateDir(dirname(__DIR__) . '/../templates');
+        $this->smarty->setCompileDir(dirname(__DIR__) . '/../templates_compiled');
         $this->smarty->setCaching(Smarty::CACHING_OFF);
         $this->smarty->setEscapeHtml(true);
     }
@@ -26,7 +26,7 @@ class View
             $this->smarty->assign($key, $value);
         }
 
-        $this->smarty->display($template);
+        $this->smarty->display($template . '.tpl');
     }
 
 }

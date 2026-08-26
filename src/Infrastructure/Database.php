@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Esalnikov\Abelo;
+namespace Esalnikov\Abelo\Infrastructure;
 
 use PDO;
 use PDOException;
@@ -14,7 +14,7 @@ class Database
     public static function getConnection(): PDO
     {
         if (self::$pdo === null) {
-            $config = require __DIR__ . '/../config/database.php';
+            $config = require __DIR__ . '/../../config/database.php';
 
             $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=%s',
                 $config['host'],

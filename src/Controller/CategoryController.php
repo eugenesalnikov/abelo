@@ -4,18 +4,13 @@ declare(strict_types=1);
 
 namespace Esalnikov\Abelo\Controller;
 
-use Esalnikov\Abelo\Repository\CategoryRepository;
-use Esalnikov\Abelo\Repository\PostRepository;
-use Esalnikov\Abelo\View;
-
-class CategoryController
+class CategoryController extends BasicController
 {
+    public const PER_PAGE = 1;
+
     public function show(int $categoryId): void
     {
-        $categoryRepo = new CategoryRepository();
-        $postRepo = new PostRepository();
-        $category = $categoryRepo->find($categoryId);
-        $view = new View();
+        $category = $this->categoryRepo->find($categoryId);
 
         if (!$category) {
             http_response_code(404);
@@ -25,16 +20,16 @@ class CategoryController
 
         $sort = (string)($_GET['sort'] ?? 'date');
         $page = max(1, (int)($_GET['page'] ?? 1));
-        $perPage = PostRepository::PER_PAGE;
+        $perPage = static::PER_PAGE;
 
-        $posts = $postRepo->findByCategory(
+        $posts = $this->postRepo->findByCategory(
             categoryId: $categoryId,
             sort: $sort,
             page: $page,
             perPage: $perPage,
         );
 
-        $totalPosts = $postRepo->countByCategory($categoryId);
+        $totalPosts = $this->postRepo->countByCategory($categoryId);
         $totalPages = (int)ceil($totalPosts / $perPage);
 
         if ($page > $totalPages) {
@@ -51,7 +46,7 @@ class CategoryController
             'totalPages'  => $totalPages,
         ];
 
-        $view->render('category/show.tpl', $data);
+        $this->render('category/show', $data);
     }
 
 }

@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use Esalnikov\Abelo\Router;
+use Esalnikov\Abelo\Infrastructure\DI;
+use Esalnikov\Abelo\Infrastructure\Container;
+use Esalnikov\Abelo\Infrastructure\Router;
 
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
-$dotenv->load();
+DI::initContainer();
 
-$router = new Router();
+/** @var Router $router **/
+$router = Container::get('router');
 $router->dispatch();

@@ -4,16 +4,11 @@ declare(strict_types=1);
 
 namespace Esalnikov\Abelo\Controller;
 
-use Esalnikov\Abelo\Repository\PostRepository;
-use Esalnikov\Abelo\View;
-
-class PostController
+class PostController extends BasicController
 {
     public function show(int $id): void
     {
-        $postRepo = new PostRepository();
-        $post = $postRepo->find($id);
-        $view = new View();
+        $post = $this->postRepo->find($id);
 
         if (!$post) {
             http_response_code(404);
@@ -21,15 +16,15 @@ class PostController
             exit;
         }
 
-        $postRepo->incViews($id);
+        $this->postRepo->incViews($id);
         $post->setViews($post->getViews() + 1);
 
         $data = [
             'post'         => $post,
-            'similarPosts' => $postRepo->findSimilar($id, 3),
+            'similarPosts' => $this->postRepo->findSimilar($id, 3),
         ];
 
-        $view->render('post/show.tpl', $data);
+        $this->render('post/show', $data);
     }
 
 }

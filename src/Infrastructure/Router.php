@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Esalnikov\Abelo;
+namespace Esalnikov\Abelo\Infrastructure;
 
 use Esalnikov\Abelo\Controller\CategoryController;
 use Esalnikov\Abelo\Controller\HomeController;

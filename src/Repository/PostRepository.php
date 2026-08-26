@@ -1,23 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Esalnikov\Abelo\Repository;
 
 use DateTimeImmutable;
-use Esalnikov\Abelo\Database;
 use Esalnikov\Abelo\Model\Post;
 use PDO;
 
-class PostRepository
+class PostRepository extends BasicRepository
 {
-    private PDO $pdo;
-
-    public const PER_PAGE = 1;
-
-    public function __construct()
-    {
-        $this->pdo = Database::getConnection();
-    }
-
     public function find(int $id): ?Post
     {
         $sql = "SELECT * FROM posts WHERE id = :id";
