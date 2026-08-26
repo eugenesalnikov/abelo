@@ -8,25 +8,33 @@
         <p>{$post->getDescription()}</p>
     {/if}
     <div class="post">
-        {if $post->getImage()}
-            <div class="post-image">
+        <div class="post-image">
+            {if $post->getImage()}
                 <img src="/uploads/posts/{$post->getImage()}" alt="{$post->getTitle()}">
-            </div>
-        {/if}
-        {$post->getContent()}
-    </div>
-    <div class="post-published-at">
-        Published at: {$post->getPublishedAt()|date_format:"%A, %B %e, %Y"}
-    </div>
-    <div class="post-views">
-        Views: {$post->getViews()}
+            {else}
+                <img src="https://dummyimage.com/600x400/782fde/1bdbd8.png&text=Image+not+set" alt="{$post->getTitle()}">
+            {/if}
+        </div>
+        <div class="post-content">
+            {$post->getContent()}
+        </div>
+        <div class="post-published-at">
+            Published at: {$post->getPublishedAt()|date_format:"%A, %B %e, %Y"}
+        </div>
+        <div class="post-views">
+            Views: {$post->getViews()}
+        </div>
     </div>
     {if $similarPosts}
         <div class="similar">
             <h3>Similar posts:</h3>
-            {foreach $similarPosts as $similarPost}
-                <a href="/post/{$similarPost->getId()}">{$similarPost->getTitle()}</a>
-            {/foreach}
+            <ul class="similar-list">
+                {foreach $similarPosts as $similarPost}
+                    <li>
+                        <a href="/post/{$similarPost->getId()}">{$similarPost->getTitle()}</a>
+                    </li>
+                {/foreach}
+            </ul>
         </div>
     {/if}
 {/block}
