@@ -11,6 +11,8 @@ class PostRepository
 {
     private PDO $pdo;
 
+    public const PER_PAGE = 1;
+
     public function __construct()
     {
         $this->pdo = Database::getConnection();
@@ -113,16 +115,17 @@ class PostRepository
             WHERE pc.category_id IN (
                 SELECT category_id
                 FROM post_category
-                WHERE post_id = :post_id
+                WHERE post_id = :post_id1
             )
-            AND p.id != :post_id
+            AND p.id != :post_id2
             ORDER BY p.published_at DESC
             LIMIT :limit
         ";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
-            'post_id' => $id,
+            'post_id1' => $id,
+            'post_id2' => $id,
             'limit'   => $limit
         ]);
         $posts = [];
@@ -131,6 +134,13 @@ class PostRepository
         }
 
         return $posts;
+    }
+
+    public function incViews(int $id): void
+    {
+        $sql = "UPDATE posts SET views = views + 1 WHERE id = :id";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id' => $id]);
     }
 
     private function mapToPost(array $row): Post

@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Esalnikov\Abelo;
+
+use Smarty\Smarty;
+
+class View
+{
+    private Smarty $smarty;
+
+    public function __construct()
+    {
+        $this->smarty = new Smarty();
+
+        $this->smarty->setTemplateDir(dirname(__DIR__) . '/templates');
+        $this->smarty->setCompileDir(dirname(__DIR__) . '/templates_compiled');
+        $this->smarty->setCaching(Smarty::CACHING_OFF);
+        $this->smarty->setEscapeHtml(true);
+    }
+
+    public function render(string $template, array $data = []): void
+    {
+        foreach ($data as $key => $value) {
+            $this->smarty->assign($key, $value);
+        }
+
+        $this->smarty->display($template);
+    }
+
+}

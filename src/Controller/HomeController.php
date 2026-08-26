@@ -6,6 +6,7 @@ namespace Esalnikov\Abelo\Controller;
 
 use Esalnikov\Abelo\Repository\CategoryRepository;
 use Esalnikov\Abelo\Repository\PostRepository;
+use Esalnikov\Abelo\View;
 
 class HomeController
 {
@@ -14,6 +15,7 @@ class HomeController
         $categoryRepo = new CategoryRepository();
         $postRepo = new PostRepository();
         $categories = $categoryRepo->findAllWithPosts();
+        $view = new View();
 
         $data = [];
         foreach ($categories as $category) {
@@ -23,9 +25,7 @@ class HomeController
             ];
         }
 
-        echo '<pre>';
-        var_dump($data);
-        echo '</pre>';
+        $view->render('home/index.tpl', ['data' => $data]);
     }
 
 }

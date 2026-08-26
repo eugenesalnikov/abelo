@@ -1,3 +1,5 @@
 .idea
 vendor
 .env
+/templates_compiled/*
+!/templates_compiled/.gitkeep

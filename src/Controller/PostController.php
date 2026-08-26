@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Esalnikov\Abelo\Controller;
 
 use Esalnikov\Abelo\Repository\PostRepository;
+use Esalnikov\Abelo\View;
 
 class PostController
 {
@@ -12,6 +13,7 @@ class PostController
     {
         $postRepo = new PostRepository();
         $post = $postRepo->find($id);
+        $view = new View();
 
         if (!$post) {
             http_response_code(404);
@@ -19,14 +21,15 @@ class PostController
             exit;
         }
 
+        $postRepo->incViews($id);
+        $post->setViews($post->getViews() + 1);
+
         $data = [
             'post'         => $post,
             'similarPosts' => $postRepo->findSimilar($id, 3),
         ];
 
-        echo '<pre>';
-        var_dump($data);
-        echo '</pre>';
+        $view->render('post/show.tpl', $data);
     }
 
 }
