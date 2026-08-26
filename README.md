@@ -21,7 +21,7 @@
 docker compose up -d --build
 ```
 
-Скопировать файл .env.example в .env
+Скопировать файл
 ```bash
 .env.example
 ```
