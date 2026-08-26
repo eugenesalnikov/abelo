@@ -30,7 +30,7 @@ class PostRepository
         return $this->mapToPost($row);
     }
 
-    public function findByCategory(int $categoryId, mixed $sort, mixed $page, int $perPage): array
+    public function findByCategory(int $categoryId, string $sort, int $page, int $perPage): array
     {
         $orderBy = match ($sort) {
             'views' => 'p.views DESC',
