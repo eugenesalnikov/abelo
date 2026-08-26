@@ -21,6 +21,15 @@
 docker compose up -d --build
 ```
 
+Скопировать файл .env.example в .env
+```bash
+.env.example
+```
+в 
+```bash
+.env
+```
+
 Применить миграции:
 ```bash
 docker compose exec -T php mysql -h mysql -u abelo -psecret --skip-ssl abelo < database/migrations/001_create_tables.sql
